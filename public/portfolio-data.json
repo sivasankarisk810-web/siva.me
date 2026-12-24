@@ -1,0 +1,750 @@
+{
+  "schemaVersion": 2,
+  "profile": {
+    "name": "Sivasankari S.K.",
+    "headline": "ECE Student | Technology Enthusiast | Aspiring Innovator",
+    "intro": "I am an Electronics and Communication Engineering student passionate about technology, software development, electronics, IoT and innovative problem-solving.",
+    "cgpa": "9.2",
+    "cgpaScale": "10.0",
+    "cgpaLabel": "Current CGPA",
+    "father": "Senthil Kumar K.",
+    "mother": "Sindhu S.",
+    "college": "M. Kumarasamy College of Engineering (MKCE), Thalavapalayam, Karur.",
+    "department": "Electronics and Communication Engineering",
+    "year": "Second Year",
+    "school": "St. Theresa's Girls Higher Secondary School",
+    "email": "",
+    "linkedin": "",
+    "github": "",
+    "phone": ""
+  },
+  "profileImage": "",
+  "profileImageOriginal": "",
+  "resume": "",
+  "sections": [
+    {
+      "id": "home",
+      "label": "Home",
+      "title": "Building ideas into meaningful technology",
+      "visible": true
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "title": "About Me",
+      "visible": true
+    },
+    {
+      "id": "projects",
+      "label": "Projects",
+      "title": "Projects & Research",
+      "visible": true
+    },
+    {
+      "id": "achievements",
+      "label": "Achievements",
+      "title": "Certifications & Achievements",
+      "visible": true
+    },
+    {
+      "id": "technical-skills",
+      "label": "Technical",
+      "title": "Technical Skills",
+      "visible": true
+    },
+    {
+      "id": "hard-skills",
+      "label": "Hard Skills",
+      "title": "Hard Skills",
+      "visible": true
+    },
+    {
+      "id": "soft-skills",
+      "label": "Soft Skills",
+      "title": "Soft Skills",
+      "visible": true
+    },
+    {
+      "id": "events",
+      "label": "Events",
+      "title": "Events & Participation",
+      "visible": true
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "title": "Let’s Create Something",
+      "visible": true
+    }
+  ],
+  "projects": [
+    {
+      "id": "p-1",
+      "title": "Rainwater Harvesting Potential Calculator",
+      "type": "Developed Project",
+      "domain": "Sustainability & Environment",
+      "description": "",
+      "technologies": "",
+      "objectives": "",
+      "features": "",
+      "outcomes": "",
+      "image": "",
+      "visible": true
+    },
+    {
+      "id": "p-2",
+      "title": "GenoGuard – TB Drug Resistance Prediction",
+      "type": "Research-Oriented",
+      "domain": "Medical & Healthcare",
+      "description": "",
+      "technologies": "",
+      "objectives": "",
+      "features": "",
+      "outcomes": "",
+      "image": "",
+      "visible": true
+    },
+    {
+      "id": "p-3",
+      "title": "Neoguard – A Smart Baby Blanket",
+      "type": "Research-Oriented",
+      "domain": "Medical & Healthcare",
+      "description": "",
+      "technologies": "",
+      "objectives": "",
+      "features": "",
+      "outcomes": "",
+      "image": "",
+      "visible": true
+    },
+    {
+      "id": "p-4",
+      "title": "Ayurnex Smart Kwatha Machine",
+      "type": "Research-Oriented",
+      "domain": "Medical & Healthcare",
+      "description": "",
+      "technologies": "",
+      "objectives": "",
+      "features": "",
+      "outcomes": "",
+      "image": "",
+      "visible": true
+    },
+    {
+      "id": "p-5",
+      "title": "Smart Adaptive Factory Ventilation",
+      "type": "Research-Oriented",
+      "domain": "Industrial Innovation",
+      "description": "",
+      "technologies": "",
+      "objectives": "",
+      "features": "",
+      "outcomes": "",
+      "image": "",
+      "visible": true
+    },
+    {
+      "id": "p-6",
+      "title": "WattWise – Smart Energy Monitoring",
+      "type": "Hackathon Project",
+      "domain": "Energy & Sustainability",
+      "description": "",
+      "technologies": "",
+      "objectives": "",
+      "features": "",
+      "outcomes": "",
+      "image": "",
+      "visible": true
+    },
+    {
+      "id": "p-7",
+      "title": "Truck-Based Live Food Monitoring System",
+      "type": "Developed Research & Innovation",
+      "domain": "Food Technology & Supply Chain",
+      "description": "",
+      "technologies": "",
+      "objectives": "",
+      "features": "",
+      "outcomes": "",
+      "image": "",
+      "visible": true
+    },
+    {
+      "id": "p-8",
+      "title": "Smart Battery Monitoring System",
+      "type": "Developed Prototype",
+      "domain": "Energy & Power Systems",
+      "description": "",
+      "technologies": "",
+      "objectives": "",
+      "features": "",
+      "outcomes": "",
+      "image": "",
+      "visible": true
+    },
+    {
+      "id": "p-9",
+      "title": "Anti-Plastic Cow Collar",
+      "type": "Developed Prototype",
+      "domain": "Agriculture & Animal Welfare",
+      "description": "",
+      "technologies": "",
+      "objectives": "",
+      "features": "",
+      "outcomes": "",
+      "image": "",
+      "visible": true
+    },
+    {
+      "id": "p-10",
+      "title": "Gas Leakage Monitoring System",
+      "type": "Developed Project",
+      "domain": "Safety & Security / IoT",
+      "description": "",
+      "technologies": "",
+      "objectives": "",
+      "features": "",
+      "outcomes": "",
+      "image": "",
+      "visible": true
+    },
+    {
+      "id": "p-11",
+      "title": "Digital Suggestion Box (Python)",
+      "type": "Developed Project",
+      "domain": "Software Development",
+      "description": "",
+      "technologies": "",
+      "objectives": "",
+      "features": "",
+      "outcomes": "",
+      "image": "",
+      "visible": true
+    },
+    {
+      "id": "p-12",
+      "title": "Smart Mini Cold Storage System",
+      "type": "Developed Prototype",
+      "domain": "Agriculture & Food Technology",
+      "description": "",
+      "technologies": "",
+      "objectives": "",
+      "features": "",
+      "outcomes": "",
+      "image": "",
+      "visible": true
+    },
+    {
+      "id": "p-13",
+      "title": "Multi-Gas Breath Analyzer",
+      "type": "Developed Project under Research",
+      "domain": "Medical & Healthcare",
+      "description": "",
+      "technologies": "",
+      "objectives": "",
+      "features": "",
+      "outcomes": "",
+      "image": "",
+      "visible": true
+    },
+    {
+      "id": "p-14",
+      "title": "Voltage Monitoring System",
+      "type": "Research & Innovation",
+      "domain": "Electrical & Power Systems",
+      "description": "",
+      "technologies": "",
+      "objectives": "",
+      "features": "",
+      "outcomes": "",
+      "image": "",
+      "visible": true
+    },
+    {
+      "id": "p-15",
+      "title": "Acoustic Sound Detection",
+      "type": "Research-Oriented",
+      "domain": "Environmental Monitoring & Acoustic Sensing",
+      "description": "",
+      "technologies": "",
+      "objectives": "",
+      "features": "",
+      "outcomes": "",
+      "image": "",
+      "visible": true
+    }
+  ],
+  "certifications": [
+    {
+      "id": "c-1",
+      "name": "Enhancing Soft Skills and Personality Development",
+      "platform": "NPTEL",
+      "score": "72%",
+      "issued": "",
+      "certificate": "",
+      "photo": "",
+      "note": "",
+      "visible": true
+    },
+    {
+      "id": "c-2",
+      "name": "Solar Engineering and Technology",
+      "platform": "NPTEL",
+      "score": "60%",
+      "issued": "",
+      "certificate": "",
+      "photo": "",
+      "note": "",
+      "visible": true
+    },
+    {
+      "id": "c-3",
+      "name": "Cloud Computing",
+      "platform": "NPTEL",
+      "score": "72%",
+      "issued": "",
+      "certificate": "",
+      "photo": "",
+      "note": "",
+      "visible": true
+    }
+  ],
+  "achievements": [
+    {
+      "id": "a1",
+      "prize": "Third Prize",
+      "event": "Project Pitching Event",
+      "institution": "Ramakrishnan College of Engineering, Trichy",
+      "description": "Recognized for project pitching and presentation.",
+      "certificate": "",
+      "photo": "",
+      "visible": true
+    },
+    {
+      "id": "a2",
+      "prize": "Second Prize",
+      "event": "Project Expo",
+      "institution": "M. Kumarasamy College of Engineering",
+      "description": "Recognized for a project demonstrated at the institution expo.",
+      "certificate": "",
+      "photo": "",
+      "visible": true
+    },
+    {
+      "id": "a3",
+      "prize": "First Prize",
+      "event": "Capture The Flag",
+      "institution": "Paavai Engineering College",
+      "description": "Awarded first prize in a Capture The Flag event.",
+      "certificate": "",
+      "photo": "",
+      "visible": true
+    },
+    {
+      "id": "a4",
+      "prize": "Third Prize",
+      "event": "GenKraft 26 Hackathon",
+      "institution": "M. Kumarasamy College of Engineering",
+      "description": "Secured third prize at the GenKraft 26 Hackathon.",
+      "certificate": "",
+      "photo": "",
+      "visible": true
+    }
+  ],
+  "participationCertificates": [
+    {
+      "id": "pc-1",
+      "title": "CIH",
+      "category": "Participation Certificate",
+      "issuer": "Global Rathinam University, Coimbatore",
+      "date": "Participation",
+      "description": "Participated in CIH at Global Rathinam University, Coimbatore.",
+      "certificate": "",
+      "photo": "",
+      "visible": true
+    },
+    {
+      "id": "pc-2",
+      "title": "Corex Hackathon",
+      "category": "Participation Certificate",
+      "issuer": "Gnanamani College, Namakkal",
+      "date": "Hackathon",
+      "description": "Participated in Corex Hackathon at Gnanamani College, Namakkal.",
+      "certificate": "",
+      "photo": "",
+      "visible": true
+    },
+    {
+      "id": "pc-3",
+      "title": "Hackathon",
+      "category": "Participation Certificate",
+      "issuer": "Selvam College of Engineering, Namakkal",
+      "date": "Hackathon",
+      "description": "Participated in Hackathon at Selvam College of Engineering, Namakkal.",
+      "certificate": "",
+      "photo": "",
+      "visible": true
+    }
+  ],
+  "events": [
+    {
+      "id": "e1",
+      "name": "CIH Event",
+      "institution": "Global Rathinam University, Coimbatore",
+      "date": "Participation",
+      "description": "Participated in the CIH Event.",
+      "photo": "",
+      "certificate": ""
+    },
+    {
+      "id": "e2",
+      "name": "Corex Hackathon",
+      "institution": "Gnanamani College, Namakkal",
+      "date": "Hackathon",
+      "description": "Participated in a collaborative hackathon experience.",
+      "photo": "",
+      "certificate": ""
+    },
+    {
+      "id": "e3",
+      "name": "Hackathon",
+      "institution": "Selvam College of Engineering, Namakkal",
+      "date": "Hackathon",
+      "description": "Participated in a technical hackathon event.",
+      "photo": "",
+      "certificate": ""
+    },
+    {
+      "id": "e4",
+      "name": "Capture The Flag",
+      "institution": "Paavai Engineering College",
+      "date": "Competition",
+      "description": "Participated in a Capture The Flag competition.",
+      "photo": "",
+      "certificate": ""
+    }
+  ],
+  "technicalSkills": [
+    {
+      "id": "ts-1",
+      "name": "Programming Languages",
+      "icon": "code",
+      "skills": [
+        {
+          "id": "ts-1-1",
+          "name": "Python",
+          "level": ""
+        },
+        {
+          "id": "ts-1-2",
+          "name": "Java",
+          "level": ""
+        },
+        {
+          "id": "ts-1-3",
+          "name": "C",
+          "level": ""
+        },
+        {
+          "id": "ts-1-4",
+          "name": "C++",
+          "level": ""
+        }
+      ]
+    },
+    {
+      "id": "ts-2",
+      "name": "Electronics & Embedded Systems",
+      "icon": "cpu",
+      "skills": [
+        {
+          "id": "ts-2-1",
+          "name": "Electronics and Communication Engineering",
+          "level": ""
+        },
+        {
+          "id": "ts-2-2",
+          "name": "IoT",
+          "level": ""
+        },
+        {
+          "id": "ts-2-3",
+          "name": "Embedded Systems",
+          "level": ""
+        },
+        {
+          "id": "ts-2-4",
+          "name": "Microcontroller-Based Projects",
+          "level": ""
+        },
+        {
+          "id": "ts-2-5",
+          "name": "Sensor Integration",
+          "level": ""
+        },
+        {
+          "id": "ts-2-6",
+          "name": "Hardware Prototyping",
+          "level": ""
+        }
+      ]
+    },
+    {
+      "id": "ts-3",
+      "name": "Research & Development",
+      "icon": "flask",
+      "skills": [
+        {
+          "id": "ts-3-1",
+          "name": "Research and Development",
+          "level": ""
+        },
+        {
+          "id": "ts-3-2",
+          "name": "Technical Research",
+          "level": ""
+        },
+        {
+          "id": "ts-3-3",
+          "name": "Problem Analysis",
+          "level": ""
+        },
+        {
+          "id": "ts-3-4",
+          "name": "Prototype Development",
+          "level": ""
+        },
+        {
+          "id": "ts-3-5",
+          "name": "Innovation and Project Development",
+          "level": ""
+        }
+      ]
+    },
+    {
+      "id": "ts-4",
+      "name": "Web Development",
+      "icon": "globe",
+      "skills": [
+        {
+          "id": "ts-4-1",
+          "name": "HTML",
+          "level": ""
+        },
+        {
+          "id": "ts-4-2",
+          "name": "CSS",
+          "level": ""
+        },
+        {
+          "id": "ts-4-3",
+          "name": "JavaScript",
+          "level": ""
+        },
+        {
+          "id": "ts-4-4",
+          "name": "React",
+          "level": ""
+        },
+        {
+          "id": "ts-4-5",
+          "name": "Web Application Development",
+          "level": ""
+        }
+      ]
+    },
+    {
+      "id": "ts-5",
+      "name": "Software & Development Tools",
+      "icon": "wrench",
+      "skills": [
+        {
+          "id": "ts-5-1",
+          "name": "Technical Software",
+          "level": ""
+        }
+      ]
+    }
+  ],
+  "hardSkills": [
+    {
+      "id": "hs-1",
+      "name": "Programming",
+      "category": "Software",
+      "note": ""
+    },
+    {
+      "id": "hs-2",
+      "name": "Research and Development",
+      "category": "Innovation",
+      "note": ""
+    },
+    {
+      "id": "hs-3",
+      "name": "IoT Development",
+      "category": "Connected Systems",
+      "note": ""
+    },
+    {
+      "id": "hs-4",
+      "name": "Embedded Systems",
+      "category": "Electronics",
+      "note": ""
+    },
+    {
+      "id": "hs-5",
+      "name": "Electronics Fundamentals",
+      "category": "Core ECE",
+      "note": ""
+    },
+    {
+      "id": "hs-6",
+      "name": "Hardware Prototyping",
+      "category": "Engineering",
+      "note": ""
+    },
+    {
+      "id": "hs-7",
+      "name": "Sensor Interfacing",
+      "category": "Electronics",
+      "note": ""
+    },
+    {
+      "id": "hs-8",
+      "name": "Web Application Development",
+      "category": "Web",
+      "note": ""
+    },
+    {
+      "id": "hs-9",
+      "name": "Software Development",
+      "category": "Software",
+      "note": ""
+    },
+    {
+      "id": "hs-10",
+      "name": "Technical Documentation",
+      "category": "Research",
+      "note": ""
+    },
+    {
+      "id": "hs-11",
+      "name": "Project Development",
+      "category": "Engineering",
+      "note": ""
+    },
+    {
+      "id": "hs-12",
+      "name": "Problem Analysis",
+      "category": "Research",
+      "note": ""
+    }
+  ],
+  "softSkills": [
+    {
+      "id": "ss-1",
+      "name": "Communication",
+      "icon": "message",
+      "note": ""
+    },
+    {
+      "id": "ss-2",
+      "name": "Creative Thinking",
+      "icon": "sparkles",
+      "note": ""
+    },
+    {
+      "id": "ss-3",
+      "name": "Problem Solving",
+      "icon": "lightbulb",
+      "note": ""
+    },
+    {
+      "id": "ss-4",
+      "name": "Teamwork",
+      "icon": "users",
+      "note": ""
+    },
+    {
+      "id": "ss-5",
+      "name": "Leadership",
+      "icon": "compass",
+      "note": ""
+    },
+    {
+      "id": "ss-6",
+      "name": "Time Management",
+      "icon": "clock",
+      "note": ""
+    },
+    {
+      "id": "ss-7",
+      "name": "Adaptability",
+      "icon": "refresh",
+      "note": ""
+    },
+    {
+      "id": "ss-8",
+      "name": "Critical Thinking",
+      "icon": "brain",
+      "note": ""
+    },
+    {
+      "id": "ss-9",
+      "name": "Decision Making",
+      "icon": "target",
+      "note": ""
+    },
+    {
+      "id": "ss-10",
+      "name": "Collaboration",
+      "icon": "handshake",
+      "note": ""
+    },
+    {
+      "id": "ss-11",
+      "name": "Presentation Skills",
+      "icon": "presentation",
+      "note": ""
+    },
+    {
+      "id": "ss-12",
+      "name": "Continuous Learning",
+      "icon": "book",
+      "note": ""
+    }
+  ],
+  "settings": {
+    "mode": "random",
+    "animations": true,
+    "intensity": "medium",
+    "palette": {
+      "powder": "#C7E2F4",
+      "soft": "#EEF6FC",
+      "blush": "#F4D5DE",
+      "accent": "#9EC5E0",
+      "heading": "#1B2E46",
+      "text": "#24364B"
+    },
+    "variations": {
+      "home": "sunrise",
+      "about": "galaxy-success",
+      "projects": "circuits",
+      "achievements": "royal-hall",
+      "technical-skills": "nodes",
+      "hard-skills": "engineering",
+      "soft-skills": "collab-light",
+      "events": "adventure",
+      "contact": "galaxy"
+    },
+    "achievementBackgrounds": {
+      "all": "",
+      "awards": "",
+      "certifications": "",
+      "events": "",
+      "participation": ""
+    },
+    "customBackgrounds": {}
+  },
+  "publishedAt": "2026-12-24T15:07:47.411Z"
+}

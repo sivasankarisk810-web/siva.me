@@ -5,7 +5,7 @@ import {
   Trash2, Upload, UserRound, Wrench, CalendarDays,
 } from 'lucide-react';
 import { defaults, THEME_CATALOG } from '../data/defaults.js';
-import { deleteFile, detectImageTone } from '../utils/storage.js';
+import { deleteFile, detectImageTone, exportPublishedStore } from '../utils/storage.js';
 import { FileUploader } from './UI.jsx';
 import { PhotoCropEditor } from './PhotoCropEditor.jsx';
 
@@ -1222,9 +1222,18 @@ function AppearanceTab({ store, setStore, onNotify }) {
   );
 }
 
-export function AdminDashboard({ store, setStore, onNotify, sessionHomeScene }) {
+export function AdminDashboard({
+  store,
+  setStore,
+  onNotify,
+  sessionHomeScene,
+  hasUnpublishedChanges = false,
+  onMarkPublished,
+  onSyncWithLive,
+}) {
   void sessionHomeScene;
   const [tab, setTab] = useState('profile');
+  const [exporting, setExporting] = useState(false);
 
   const tabs = [
     { id: 'profile', label: 'Profile & CGPA', icon: UserRound },
@@ -1236,15 +1245,24 @@ export function AdminDashboard({ store, setStore, onNotify, sessionHomeScene }) 
     { id: 'appearance', label: 'Appearance', icon: Palette },
   ];
 
-  const handleExport = () => {
-    const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `sivasankari-portfolio-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    onNotify?.('Backup exported as JSON.', 'success');
+  const handlePublishExport = async () => {
+    setExporting(true);
+    try {
+      const payload = await exportPublishedStore(store, { embedFiles: true });
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'portfolio-data.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      onMarkPublished?.();
+      onNotify?.('Downloaded portfolio-data.json! Replace public/portfolio-data.json and push to GitHub.', 'success');
+    } catch (err) {
+      onNotify?.(`Export failed: ${err?.message || 'Unknown error'}`, 'error');
+    } finally {
+      setExporting(false);
+    }
   };
 
   const handleImport = event => {
@@ -1257,7 +1275,7 @@ export function AdminDashboard({ store, setStore, onNotify, sessionHomeScene }) 
         const parsed = JSON.parse(String(reader.result));
         if (!parsed?.profile || !parsed?.projects) throw new Error('Invalid backup format');
         setStore(parsed);
-        onNotify?.('Backup restored successfully.', 'success');
+        onNotify?.('Backup imported locally. Click "Export to Publish" to push live.', 'success');
       } catch {
         onNotify?.('Could not import backup. Check that the JSON file is valid.', 'error');
       }
@@ -1311,8 +1329,22 @@ export function AdminDashboard({ store, setStore, onNotify, sessionHomeScene }) 
             <h1>{tabs.find(t => t.id === tab)?.label}</h1>
           </div>
           <div className="admin-header-actions">
-            <button type="button" className="admin-btn" onClick={handleExport} title="Export content JSON">
-              <Download size={15} /> Export
+            <button
+              type="button"
+              className="admin-btn admin-btn-primary"
+              onClick={handlePublishExport}
+              disabled={exporting}
+              title="Download portfolio-data.json with your edits & uploaded photos for GitHub Pages"
+            >
+              <Download size={15} /> {exporting ? 'Packing…' : 'Export to Publish'}
+            </button>
+            <button
+              type="button"
+              className="admin-btn"
+              onClick={onSyncWithLive}
+              title="Discard local browser draft and load the live published site"
+            >
+              <RotateCcw size={15} /> Sync Live
             </button>
             <label className="admin-btn" title="Import content JSON">
               <Upload size={15} /> Import
@@ -1325,6 +1357,20 @@ export function AdminDashboard({ store, setStore, onNotify, sessionHomeScene }) 
         </header>
 
         <div className="admin-content">
+          <div className={`publish-banner ${hasUnpublishedChanges ? 'is-dirty' : 'is-synced'}`}>
+            <div className="publish-banner-text">
+              <strong>
+                {hasUnpublishedChanges
+                  ? 'Unpublished local changes — visible only on THIS device'
+                  : 'Publish updates to everyone on GitHub Pages'}
+              </strong>
+              <span>
+                1. Click <b>Export to Publish</b> (downloads <code>portfolio-data.json</code> including your uploaded photos, resume &amp; certificates).{' '}
+                2. Replace <code>public/portfolio-data.json</code> in your project folder.{' '}
+                3. Run <code>git add . &amp;&amp; git commit -m &quot;Update portfolio&quot; &amp;&amp; git push</code>.
+              </span>
+            </div>
+          </div>
           {tab === 'profile' && <ProfileTab store={store} setStore={setStore} onNotify={onNotify} />}
           {tab === 'projects' && <ProjectsTab store={store} setStore={setStore} onNotify={onNotify} />}
           {tab === 'achievements' && <AchievementsTab store={store} setStore={setStore} onNotify={onNotify} />}

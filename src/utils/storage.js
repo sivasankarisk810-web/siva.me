@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { defaults, defaultProjects, SCHEMA_VERSION, STORAGE_KEY } from '../data/defaults.js';
+import { assetUrl, defaults, defaultProjects, SCHEMA_VERSION, STORAGE_KEY } from '../data/defaults.js';
 
+export const PUBLISHED_META_KEY = 'sivasankari.publishedMeta';
 const DB_NAME = 'portfolio-media';
 const STORE_NAME = 'files';
 
@@ -93,6 +94,39 @@ export async function deleteFile(key) {
   }
 }
 
+function inferMimeFromUrl(url = '') {
+  const lower = String(url).toLowerCase();
+  if (lower.startsWith('data:')) {
+    const match = lower.match(/^data:([^;,]+)/);
+    return match ? match[1] : '';
+  }
+  if (lower.endsWith('.pdf')) return 'application/pdf';
+  if (lower.endsWith('.png')) return 'image/png';
+  if (lower.endsWith('.webp')) return 'image/webp';
+  if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) return 'image/jpeg';
+  if (lower.endsWith('.docx')) return 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+  if (lower.endsWith('.doc')) return 'application/msword';
+  return '';
+}
+
+function inferNameFromRef(ref = '') {
+  if (!ref || ref.startsWith('data:')) return '';
+  const clean = ref.split('?')[0].split('#')[0];
+  const parts = clean.split('/');
+  return parts[parts.length - 1] || '';
+}
+
+function isDirectUrl(key = '') {
+  return (
+    key.startsWith('data:') ||
+    key.startsWith('http://') ||
+    key.startsWith('https://') ||
+    key.startsWith('media/') ||
+    key.startsWith('./media/') ||
+    key.startsWith('/siva.me/')
+  );
+}
+
 export function useMedia(key) {
   const [media, setMedia] = useState({ url: '', name: '', type: '', size: 0, loading: Boolean(key) });
 
@@ -101,6 +135,23 @@ export function useMedia(key) {
       setMedia({ url: '', name: '', type: '', size: 0, loading: false });
       return undefined;
     }
+
+    // Support published static files (public/media/...), data URLs, and external URLs
+    if (typeof key === 'string' && isDirectUrl(key)) {
+      const resolvedUrl =
+        key.startsWith('data:') || key.startsWith('http://') || key.startsWith('https://') || key.startsWith('/siva.me/')
+          ? key
+          : assetUrl(key);
+      setMedia({
+        url: resolvedUrl,
+        name: inferNameFromRef(key) || (key.startsWith('data:application/pdf') ? 'document.pdf' : 'published-file'),
+        type: inferMimeFromUrl(key),
+        size: 0,
+        loading: false,
+      });
+      return undefined;
+    }
+
     let active = true;
     let objectUrl = '';
     setMedia(prev => ({ ...prev, loading: true }));
@@ -132,6 +183,146 @@ export function useMedia(key) {
   }, [key]);
 
   return media;
+}
+
+function blobToDataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error || new Error('Failed to encode file'));
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function resolveForExport(key, embedFiles) {
+  if (!key || typeof key !== 'string') return '';
+  if (isDirectUrl(key)) return key;
+  if (!embedFiles) return '';
+  try {
+    const record = await getFileRecord(key);
+    if (!record?.blob) return '';
+    return await blobToDataUrl(record.blob);
+  } catch {
+    return '';
+  }
+}
+
+export async function exportPublishedStore(store, { embedFiles = true } = {}) {
+  const copy = structuredClone(store);
+  copy.schemaVersion = SCHEMA_VERSION;
+  copy.publishedAt = new Date().toISOString();
+  copy.profileImage = await resolveForExport(copy.profileImage, embedFiles);
+  copy.profileImageOriginal = ''; // Keep published JSON compact (cropped photo is already in profileImage)
+  copy.resume = await resolveForExport(copy.resume, embedFiles);
+
+  if (Array.isArray(copy.projects)) {
+    for (const p of copy.projects) {
+      p.image = await resolveForExport(p.image, embedFiles);
+    }
+  }
+  if (Array.isArray(copy.certifications)) {
+    for (const c of copy.certifications) {
+      c.certificate = await resolveForExport(c.certificate, embedFiles);
+      c.photo = await resolveForExport(c.photo, embedFiles);
+    }
+  }
+  if (Array.isArray(copy.achievements)) {
+    for (const a of copy.achievements) {
+      a.certificate = await resolveForExport(a.certificate, embedFiles);
+      a.photo = await resolveForExport(a.photo, embedFiles);
+    }
+  }
+  if (Array.isArray(copy.participationCertificates)) {
+    for (const pc of copy.participationCertificates) {
+      pc.certificate = await resolveForExport(pc.certificate, embedFiles);
+      pc.photo = await resolveForExport(pc.photo, embedFiles);
+    }
+  }
+  if (Array.isArray(copy.events)) {
+    for (const e of copy.events) {
+      e.photo = await resolveForExport(e.photo, embedFiles);
+      e.certificate = await resolveForExport(e.certificate, embedFiles);
+    }
+  }
+  if (copy.settings?.achievementBackgrounds) {
+    for (const k of Object.keys(copy.settings.achievementBackgrounds)) {
+      copy.settings.achievementBackgrounds[k] = await resolveForExport(copy.settings.achievementBackgrounds[k], embedFiles);
+    }
+  }
+  if (copy.settings?.customBackgrounds) {
+    for (const k of Object.keys(copy.settings.customBackgrounds)) {
+      const entry = copy.settings.customBackgrounds[k];
+      if (entry?.file) {
+        entry.file = await resolveForExport(entry.file, embedFiles);
+      }
+    }
+  }
+
+  return copy;
+}
+
+export async function fetchPublishedStore() {
+  try {
+    const res = await fetch(`${assetUrl('portfolio-data.json')}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!data || typeof data !== 'object' || !data.profile) return null;
+    return mergeStoreWithDefaults(data);
+  } catch {
+    return null;
+  }
+}
+
+export function getPublishedMeta() {
+  try {
+    return JSON.parse(localStorage.getItem(PUBLISHED_META_KEY) || '{}');
+  } catch {
+    return {};
+  }
+}
+
+export function setPublishedMeta(meta) {
+  try {
+    localStorage.setItem(PUBLISHED_META_KEY, JSON.stringify(meta));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function mergeStoreWithDefaults(saved) {
+  return {
+    ...structuredClone(defaults),
+    ...saved,
+    profile: { ...defaults.profile, ...(saved.profile || {}) },
+    sections: Array.isArray(saved.sections) && saved.sections.length ? saved.sections : structuredClone(defaults.sections),
+    projects: Array.isArray(saved.projects) ? saved.projects : structuredClone(defaultProjects),
+    certifications: Array.isArray(saved.certifications) ? saved.certifications : structuredClone(defaults.certifications),
+    achievements: Array.isArray(saved.achievements) ? saved.achievements : structuredClone(defaults.achievements),
+    participationCertificates: Array.isArray(saved.participationCertificates) && saved.participationCertificates.length
+      ? saved.participationCertificates
+      : structuredClone(defaults.participationCertificates),
+    events: Array.isArray(saved.events) ? saved.events : structuredClone(defaults.events),
+    technicalSkills: Array.isArray(saved.technicalSkills) ? saved.technicalSkills : structuredClone(defaults.technicalSkills),
+    hardSkills: Array.isArray(saved.hardSkills) ? saved.hardSkills : structuredClone(defaults.hardSkills),
+    softSkills: Array.isArray(saved.softSkills) ? saved.softSkills : structuredClone(defaults.softSkills),
+    settings: {
+      ...structuredClone(defaults.settings),
+      ...(saved.settings || {}),
+      palette: { ...defaults.settings.palette, ...(saved.settings?.palette || {}) },
+      variations: { ...defaults.settings.variations, ...(saved.settings?.variations || {}) },
+      achievementBackgrounds: { ...defaults.settings.achievementBackgrounds, ...(saved.settings?.achievementBackgrounds || {}) },
+      customBackgrounds: { ...(saved.settings?.customBackgrounds || {}) },
+    },
+  };
+}
+
+export function clearLocalDraft() {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(PUBLISHED_META_KEY);
+  } catch {
+    // Ignore storage errors
+  }
 }
 
 export function detectImageTone(file) {

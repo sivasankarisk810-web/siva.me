@@ -3849,3 +3849,35 @@ img {
     animation: none !important;
   }
 }
+
+/* Publish-to-GitHub Pages Banner in Admin Studio */
+.publish-banner {
+  margin-bottom: 18px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid #cbdceb;
+  background: #f4f9fd;
+  color: #1c3650;
+}
+.publish-banner.is-dirty {
+  background: #fff9eb;
+  border-color: #e6c677;
+  color: #5d430f;
+}
+.publish-banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.publish-banner-text strong {
+  font-size: 14.5px;
+}
+.publish-banner-text code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12.5px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(20, 42, 68, 0.08);
+}
