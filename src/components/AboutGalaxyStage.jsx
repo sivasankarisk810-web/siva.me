@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from 'react';
+import { assetUrl } from '../data/defaults.js';
 import { useMedia } from '../utils/storage.js';
 
-export function AboutGalaxyStage({ customBgKey = '', fallbackImage = './backgrounds/about-galaxy.jpg', animations = true, intensity = 'medium' }) {
+export function AboutGalaxyStage({ customBgKey = '', fallbackImage = assetUrl('backgrounds/about-galaxy.jpg'), animations = true, intensity = 'medium' }) {
   const stageRef = useRef(null);
   const customMedia = useMedia(customBgKey);
   const bgUrl = customMedia.url || fallbackImage;

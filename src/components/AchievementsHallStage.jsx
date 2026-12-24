@@ -1,4 +1,5 @@
 import React from 'react';
+import { assetUrl } from '../data/defaults.js';
 import { useMedia } from '../utils/storage.js';
 
 function GoldenTrophy3D({ prominent = false }) {
@@ -104,11 +105,11 @@ export function AchievementsHallStage({
   const customParticipation = useMedia(categoryBgKeys.participation || '');
 
   const bgMap = {
-    all: customAll.url || './backgrounds/ach-royal-hall.jpg',
-    awards: customAwards.url || './backgrounds/ach-royal-hall.jpg',
-    certifications: customCerts.url || './backgrounds/ach-cert-gallery.jpg',
-    events: customEvents.url || './backgrounds/ach-hackathons.jpg',
-    participation: customParticipation.url || './backgrounds/ach-participation.jpg',
+    all: customAll.url || assetUrl('backgrounds/ach-royal-hall.jpg'),
+    awards: customAwards.url || assetUrl('backgrounds/ach-royal-hall.jpg'),
+    certifications: customCerts.url || assetUrl('backgrounds/ach-cert-gallery.jpg'),
+    events: customEvents.url || assetUrl('backgrounds/ach-hackathons.jpg'),
+    participation: customParticipation.url || assetUrl('backgrounds/ach-participation.jpg'),
   };
 
   const sparkleCount = intensity === 'low' ? 12 : intensity === 'high' ? 32 : 22;
